@@ -1,0 +1,8 @@
+streamlit>=1.40,<2
+Pillow>=10,<13
+pydantic>=2.8,<3
+Jinja2>=3.1,<4
+playwright>=1.48,<2
+tinycss2>=1.4,<2
+pandas>=1.5,<4
+

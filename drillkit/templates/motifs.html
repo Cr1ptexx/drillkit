@@ -1,0 +1,17 @@
+<div class="theme-motif" aria-hidden="true">
+{% for decoration in range(5) %}
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+{% if theme.motif == 'stars' %}
+  <path d="M16 2 20 11 30 12 23 19 25 29 16 24 7 29 9 19 2 12 12 11Z" fill="currentColor" opacity=".25"/><path d="M16 2 20 11 30 12 23 19 25 29 16 24 7 29 9 19 2 12 12 11Z"/>
+{% elif theme.motif == 'bubbles' %}
+  <circle cx="12" cy="19" r="10" fill="currentColor" opacity=".18"/><circle cx="12" cy="19" r="10"/><circle cx="24" cy="7" r="5"/><path d="M6 17q1-5 6-5"/>
+{% elif theme.motif == 'space' %}
+  <circle cx="16" cy="16" r="10" fill="currentColor" opacity=".2"/><circle cx="16" cy="16" r="10"/><ellipse cx="16" cy="16" rx="17" ry="5" transform="rotate(-25 16 16)"/><path d="m26 2 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>
+{% elif theme.motif == 'candy' %}
+  <circle cx="16" cy="16" r="8" fill="currentColor" opacity=".2"/><circle cx="16" cy="16" r="8"/><path d="m8 12-6-4v16l6-4m16-8 6-4v16l-6-4M12 10l8 12M16 8l8 12"/>
+{% elif theme.motif == 'flowers' %}
+  <path d="M16 10C3-4 0 15 10 16-4 29 15 32 16 22 29 36 32 17 22 16 36 3 17 0 16 10Z" fill="currentColor" opacity=".25"/><path d="M16 10C3-4 0 15 10 16-4 29 15 32 16 22 29 36 32 17 22 16 36 3 17 0 16 10Z"/><circle cx="16" cy="16" r="4"/>
+{% endif %}
+</svg>
+{% endfor %}
+</div>

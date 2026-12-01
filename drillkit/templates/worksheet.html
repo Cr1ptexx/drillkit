@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>{{ theme.title }}</title>
+<style>
+@page { size: Letter; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #202c37; background: white; font: 12pt Arial, sans-serif; }
+.sheet { width: 8.5in; height: 11in; padding: .45in .55in; break-after: page; position: relative; }
+.sheet:last-child { break-after: auto; }
+.header { padding-bottom: 10px; margin-bottom: 12px; }
+.eyebrow { font-size: 9pt; font-weight: bold; letter-spacing: 1px; }
+.title { font-size: 25pt; margin: 5px 0; line-height: 1.15; }
+.topic { font-size: 9pt; line-height: 1.3; margin-bottom: 8px; overflow-wrap: anywhere; }
+.student-info { font-size: 10pt; margin-bottom: 16px; background-color: white; }
+.section-title { padding: 8px 10px; font-weight: bold; margin-bottom: 14px; }
+.question { padding: 8px 0; margin-bottom: 8px; line-height: 1.4; overflow-wrap: anywhere; }
+.number { font-weight: bold; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 20px; padding: 7px 0 0 20px; }
+.option { font-size: 11pt; overflow-wrap: anywhere; }
+.blank { display: inline-block; width: 105px; border-bottom: 1px solid currentColor; }
+.footer { position: absolute; bottom: .27in; left: .55in; right: .55in; font-size: 9pt; border-top: 1px solid #ddd; padding-top: 6px; }
+.answer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; background-color: white; }
+.theme-motif { color: #bc72a7; }
+.answer { padding: 7px 0; border-bottom: 1px dotted #ccd2d5; font-size: 10pt; overflow-wrap: anywhere; }
+.writing-line { border-bottom: 1px solid #ccd2d5; height: 24px; }
+.lesson-review { font-size: 10pt; line-height: 1.35; text-align: left; margin-bottom: 8px; overflow-wrap: anywhere; }
+.lesson-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.lesson-grid.two_columns { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+.lesson-block { min-width: 0; padding: 4px 6px; }
+.lesson-grid.cards .lesson-block { border: 1px solid #d2dde4; border-radius: 6px; background: #f7fafc; padding: 7px; }
+.lesson-heading { font-size: 11pt; margin: 0 0 4px; font-weight: bold; }
+.lesson-review p { margin: 2px 0 5px; white-space: pre-line; }
+.lesson-review ul { margin: 3px 0; padding-left: 18px; }
+.lesson-example { font-style: italic; color: #355d73; }
+.lesson-review table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.lesson-review td, .lesson-review th { border: 1px solid #d2dde4; padding: 3px 5px; text-align: left; overflow-wrap: anywhere; }
+.lesson-rule { margin-bottom: 5px; }
+.section-instruction { font-size: 10pt; font-weight: normal; margin-top: 3px; white-space: pre-line; overflow-wrap: anywhere; }
+.section-intro { flex: 0 0 auto; break-after: avoid; }
+</style>
+<style>{{ theme.css | safe }}</style>
+<style>{{ font_css | safe }}</style>
+<style>
+/* Page geometry is controlled by the renderer, independently of AI styling. */
+.sheet { display: flex; flex-direction: column; isolation: isolate; padding: .4in .45in .65in !important; }
+.sheet > * { position: relative; z-index: 1; flex-shrink: 0; }
+.sheet.grid-enabled::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(to right, rgba(74,104,140,.10) 1px, transparent 1px), linear-gradient(to bottom, rgba(74,104,140,.10) 1px, transparent 1px);
+  background-size: 20px 20px; }
+.question-list { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; gap: 8px; }
+.question-list > .section-title { flex: 0 0 auto; }
+.question-card { display: flex; flex: 1 0 auto; background: white; border-radius: 10px; }
+.question-card > .question { flex: 1; display: flex; flex-direction: column; justify-content: center; margin-bottom: 0 !important; }
+.question-copy { display: block; }
+.sheet > .footer { position: absolute; background-color: white; bottom: .25in; }
+.theme-motif { display: flex; justify-content: center; align-items: center; gap: 14px;
+  height: auto !important; min-height: 32px; margin-bottom: 4px; }
+.theme-motif svg { height: 24px; width: 24px; flex: 0 0 24px; overflow: visible; }
+{% if compact > 0 %}
+.header { padding: {{ 8 if compact == 1 else 5 }}px !important; margin-bottom: 6px !important; }
+.title { font-size: {{ 21 if compact == 1 else 18 }}pt !important; margin: 3px 0 !important; }
+.topic { font-size: 9pt !important; line-height: 1.2; margin-bottom: 3px !important; }
+.student-info { font-size: 9pt !important; padding: 3px !important; margin-bottom: 5px !important; }
+.question-list { gap: {{ 5 if compact == 1 else 3 }}px; }
+.question-list .section-title { flex: 0 0 auto; font-size: 10pt !important; padding: 4px 7px !important; margin-bottom: 0 !important; }
+.lesson-review { font-size: 10pt; margin-bottom: 4px; }
+.lesson-block { padding: 2px 4px; }
+.question-card > .question { font-size: {{ 11 if compact == 1 else 10.5 if compact == 2 else 10 }}pt !important; line-height: 1.15; padding: {{ 5 if compact == 1 else 3 }}px 6px !important; letter-spacing: normal !important; }
+.number { font-size: 10pt !important; padding: 1px 3px !important; }
+.options { gap: 2px 12px; padding: 3px 0 0 6px !important; }
+.option { font-size: {{ 10.5 if compact == 1 else 10 }}pt !important; padding: 0 !important; letter-spacing: normal !important; }
+.options.short-options { grid-template-columns: repeat(4, 1fr); }
+.writing-line { height: {{ 20 if compact == 1 else 18 }}px; }
+{% endif %}
+</style>
+</head><body>
+{% for page in pages %}
+<article class="sheet{% if theme.background_grid %} grid-enabled{% endif %}" data-kind="{{ page.kind }}">
+  <header class="header">
+    <div class="eyebrow">{{ scope.grade }}{% if answers %} · TEACHER COPY{% endif %}</div>
+    {% if theme.motif != 'none' and (compact == 0 or loop.first) %}{% include 'motifs.html' %}{% endif %}
+    <h1 class="title">{{ lesson.title or theme.title }}{% if answers %} — Answers{% endif %}</h1>
+    {% if not answers and lesson_visibility != 'hidden' and (lesson_visibility == 'all' or loop.first) %}
+    <div class="lesson-review">
+      {% if lesson.intro %}<p>{{ lesson.intro }}</p>{% endif %}
+      <div class="lesson-grid {{ theme.lesson_layout }}">
+      {% for block in lesson.blocks %}
+      <section class="lesson-block">
+        {% if block.title %}<h2 class="lesson-heading">{{ block.title }}</h2>{% endif %}
+        {% if block.text %}<p>{{ block.text }}</p>{% endif %}
+        {% if block.kind == 'bullets' %}<ul>{% for item in block['items'] %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+        {% if block.kind == 'rule' %}{% for row in block.rows %}<div class="lesson-rule"><strong>{{ row.label }}</strong> {{ row.explanation }}{% if row.example %}<p class="lesson-example">{{ row.example }}</p>{% endif %}</div>{% endfor %}{% endif %}
+        {% if block.kind == 'table' %}<table><thead><tr><th>Term</th><th>Explanation</th><th>Example</th></tr></thead><tbody>{% for row in block.rows %}<tr><td>{{ row.label }}</td><td>{{ row.explanation }}</td><td class="lesson-example">{{ row.example }}</td></tr>{% endfor %}</tbody></table>{% endif %}
+      </section>
+      {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </header>
+  {% if not answers %}<div class="student-info">Name: __________________________ Class: ______ Date: __________</div>{% endif %}
+  {% if page.kind == 'answers' %}
+  <div class="answer-grid">
+    {% for block in page.blocks %}
+    <div><div class="section-title">Part {{ block.part }} · {{ block.title }}</div>
+    {% for item in block['items'] %}<div class="answer">{{ block.start + loop.index }}. {{ item.a if item.a is defined else item.answer }}</div>{% endfor %}</div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="question-list">
+  {% for block in page.blocks %}
+  <div class="section-intro"><div class="section-title">Part {{ block.part }} · {{ block.title }}{% if block.continued %} (continued){% endif %}</div>
+  {% if block.instruction and block.instruction|lower != block.title|lower %}<div class="section-instruction">{{ block.instruction }}</div>{% endif %}</div>
+  {% for item in block['items'] %}
+  <div class="question-card"><div class="question"><div class="question-copy"><span class="number">{{ block.start + loop.index }}.</span>
+    {% for segment in item.q.split('___') %}{{ segment }}{% if not loop.last %}<span class="blank">&nbsp;</span>{% endif %}{% endfor %}
+    </div>
+    {% if block.kind == 'multiple_choices' %}<div class="options{% if compact > 0 and item.options | map('length') | max <= 18 %} short-options{% endif %}">{% for option in item.options %}<div class="option">{{ 'ABCD'[loop.index0] }}) {{ option }}</div>{% endfor %}</div>{% endif %}
+    {% if block.kind == 'true_false' %}<div class="options"><span>☐ True</span><span>☐ False</span></div>{% endif %}
+    {% if block.kind == 'short_answers' %}{% for line in range(scope.answer_lines) %}<div class="writing-line"></div>{% endfor %}{% endif %}
+  </div></div>
+  {% endfor %}
+  {% endfor %}
+  </div>
+  {% endif %}
+  <footer class="footer">{% if answers %}Answer key{% else %}Student worksheet{% endif %} · Page {{ loop.index }} / {{ pages|length }}</footer>
+</article>
+{% endfor %}
+</body></html>
